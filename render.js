@@ -11,18 +11,18 @@ const END=Math.min(TOTAL,parseInt(process.argv[3]||String(TOTAL),10));
   });
   const page=await browser.newPage();
   await page.setViewport({width:1080,height:1920,deviceScaleFactor:1});
-  await page.goto('file:///work/famzone.html?capture=1',{waitUntil:'load'});
+  await page.goto('file:///work/repo/index.html?capture=1',{waitUntil:'load'});
   await page.evaluate(()=>{
     document.getElementById('bg').style.display='none';
     document.getElementById('ring1').style.display='none';
     document.getElementById('ring2').style.display='none';
     const im=document.createElement('img');
-    im.src='file:///work/bg.png';
+    im.src='file:///work/repo/bg.png';
     im.style.cssText='position:absolute;inset:0;width:1080px;height:1920px;z-index:0';
     document.getElementById('stage').prepend(im);
     return new Promise(r=>{im.complete?r():im.onload=r;});
   });
-  const dir='/work/frames';
+  const dir='/work/repo/frames';
   fs.mkdirSync(dir,{recursive:true});
   for(let i=START;i<END;i++){
     await page.evaluate(tt=>window.renderAt(tt),i/FPS);
